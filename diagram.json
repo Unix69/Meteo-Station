@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "author": "Pat Vrs",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 163.8, "left": -58.2, "attrs": {} },
+    {
+      "type": "wokwi-7segment",
+      "id": "sevseg1",
+      "top": -51.78,
+      "left": 10.72,
+      "attrs": { "digits": "4", "common": "cathode" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 451.1,
+      "left": 166.7,
+      "rotate": 90,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht2",
+      "top": 403.5,
+      "left": 330.6,
+      "attrs": { "temperature": "25.50", "humidity": "12.00" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 618.35,
+      "left": 144,
+      "rotate": 180,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "sevseg1:COM", "uno:GND.1", "blue", [ "h28.8", "v95.16", "h-105.6", "v19.2" ] ],
+    [ "sevseg1:A", "uno:13", "yellow", [ "v-38.4", "h-96", "v134.4", "h105.2" ] ],
+    [ "sevseg1:B", "uno:12", "green", [ "v-38.4", "h105.6", "v134.4", "h-134.4", "v86.4" ] ],
+    [ "sevseg1:C", "uno:11", "gray", [ "v0" ] ],
+    [ "sevseg1:D", "uno:10", "orange", [ "v18.36", "h28.8", "v96" ] ],
+    [ "sevseg1:E", "uno:9", "cyan", [ "v47.16", "h48.01" ] ],
+    [
+      "sevseg1:F",
+      "uno:8",
+      "limegreen",
+      [ "v-48", "h-115.2", "v163.2", "h86.4", "v9.6", "h57.6", "v0", "h9.6" ]
+    ],
+    [ "sevseg1:G", "uno:7", "gold", [ "v8.76", "h28.8" ] ],
+    [ "sevseg1:DP", "uno:2", "yellow", [ "v37.56", "h105.6" ] ],
+    [ "sevseg1:DIG1", "uno:3", "magenta", [ "v-19.2", "h144.01", "v182.4", "h-38.4" ] ],
+    [ "sevseg1:DIG2", "uno:4", "magenta", [ "v-28.8", "h105.6", "v182.4", "h-28.8" ] ],
+    [ "sevseg1:DIG3", "uno:5", "magenta", [ "v-38.4", "h86.4", "v182.4", "h-28.8" ] ],
+    [ "sevseg1:DIG4", "uno:6", "magenta", [ "v18.36", "h28.8" ] ],
+    [ "btn1:2.l", "uno:GND.3", "black", [ "h0" ] ],
+    [ "btn1:1.l", "uno:A0", "green", [ "v-57.6", "h-57.6" ] ],
+    [ "dht2:VCC", "uno:5V", "red", [ "v67.2", "h-230.4" ] ],
+    [ "uno:GND.3", "r1:2", "black", [ "v0" ] ],
+    [ "dht2:GND", "uno:GND.3", "black", [ "v38.4", "h-240" ] ],
+    [ "dht2:SDA", "uno:A1", "green", [ "v19.2", "h-105.5", "v-163.2", "h-86.4" ] ],
+    [ "r1:1", "dht2:SDA", "blue", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
